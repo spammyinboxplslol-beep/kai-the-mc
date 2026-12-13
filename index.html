@@ -1,0 +1,377 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Kai The MC</title>
+<meta name="description" content="Kai The MC. New music, photos and sign up.">
+<meta property="og:title" content="Kai The MC">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/p-cover.jpg">
+<meta name="theme-color" content="#E4D9C3">
+<link rel="icon" href="img/logo-red-tight.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E4D9C3}
+a{color:inherit}
+.cap{font-family:Arimo,sans-serif;font-size:10px;letter-spacing:.06em;line-height:1.3;text-transform:uppercase}
+.cond{font-family:'Pathway Gothic One',sans-serif;text-transform:uppercase}
+.cond,.cap,h1,h2{text-shadow:0 0 .8px currentColor,.7px .5px 0 rgba(28,24,22,.28)}
+.dust{position:fixed;inset:0;background:url(img/tx-dust.png) center/cover;pointer-events:none;z-index:200;opacity:.22}
+.book{position:relative;width:calc(var(--pw) * 2);height:var(--ph);transition:transform .7s cubic-bezier(.45,.05,.3,1);perspective:2600px}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center;transition:transform var(--d) cubic-bezier(.45,.05,.3,1) var(--dl)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 2px rgba(28,24,22,.18)}.face.b{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(28,24,22,.22),rgba(28,24,22,.06) 4%,transparent 9%,transparent 88%,rgba(255,255,255,.07))}.face.b::after{background:linear-gradient(270deg,rgba(28,24,22,.22),rgba(28,24,22,.06) 4%,transparent 9%,transparent 88%,rgba(255,255,255,.07))}
+.pin{position:absolute;inset:0;overflow:hidden;background:#F4EDDF}
+.full{width:100%;height:100%;object-fit:cover;display:block}
+.fuzz{filter:blur(.3px) contrast(1.05) saturate(1.05) sepia(.08)}
+.fol{position:absolute;bottom:10px;font-family:Arimo;font-size:10px;letter-spacing:.08em;color:#F3ECDE;text-shadow:0 0 3px #1C1816}
+.cl{background:none;border:0;padding:0;cursor:pointer;color:#F3ECDE;font-family:'Pathway Gothic One',sans-serif;text-transform:uppercase;font-size:clamp(18px,2.3vh,24px);line-height:1;text-shadow:2px 2px 0 #1C1816;display:flex;flex-direction:column;align-items:flex-end}.cl i{font-style:normal;font-family:Arimo;font-size:10px;letter-spacing:.1em;color:#FACD14;margin-top:2px}.cl:hover span{color:#FACD14}
+.pt{position:absolute;top:40%;width:30px;padding:14px 0;border:0;cursor:pointer;background:#F4EDDF;color:#1C1816;font-family:Arimo;font-size:10px;font-weight:700;letter-spacing:.14em;writing-mode:vertical-rl;box-shadow:2px 1px 3px rgba(28,24,22,.3)}.pt:hover{background:#FACD14}
+.tab{display:block;width:100%;text-align:left;border:0;cursor:pointer;font-family:Arimo,sans-serif;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:7px 8px 7px 22px;color:#1C1816;border-radius:0 2px 2px 0;opacity:.82;mix-blend-mode:multiply;transition:transform .2s,opacity .2s;transform:translateX(-14px)}
+.tab:hover,.tab[aria-current="true"]{transform:translateX(-4px);opacity:1}
+.crn{position:absolute;bottom:0;width:34px;height:34px;border:0;padding:0;cursor:pointer;z-index:150;transition:width .2s,height .2s;filter:drop-shadow(-3px -3px 4px rgba(28,24,22,.25))}.crn:hover{width:84px;height:84px}
+.lk{font-family:Arimo,sans-serif;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}.lk:hover{color:#D2281F;text-decoration:underline}
+.sleeve{transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}.disc{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.spin{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.th{padding:0;border:0;background:#1C1816;cursor:pointer;opacity:.7}.th:hover{opacity:1}.th[aria-pressed="true"]{opacity:1;outline:2px solid #D2281F;outline-offset:1px;border-radius:3px}
+.row{display:flex;align-items:baseline;gap:12px;width:100%;background:none;border:0;border-top:2px solid #1C1816;padding:10px 0;cursor:pointer;color:#1C1816;text-align:left}.row:hover{color:#D2281F}
+.card{transition:transform .6s cubic-bezier(.3,1.4,.5,1),max-height .4s;transform-origin:50% 0}
+.stage{--ph:min(84vh,840px);--pw:calc(var(--ph) * .78);position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;color:#1C1816;font-family:Arimo,sans-serif}
+.mo{display:none}
+@media (max-width:760px){
+.stage{--pw:min(calc(100vw - 28px),calc((100dvh - 96px) * .7));--ph:min(calc(var(--pw) * 1.55),calc(100dvh - 96px));justify-content:flex-start;padding-top:max(16px,calc((100dvh - var(--ph) - 70px) / 2));box-sizing:border-box;height:100dvh;touch-action:pan-y}
+.dk{display:none!important}.mo{display:flex}
+.crn,.crn:hover{width:44px;height:44px}
+.pad{padding:20px 18px!important}
+.mgrid{grid-template-columns:1fr!important;gap:12px!important;margin-top:14px!important}
+.mgrid>div:first-child{width:60%}.mgrid>div:last-child{padding-left:0!important}
+.mt{font-size:36px!important}
+.sleeve{width:48px!important;height:48px!important;margin:0 -8px!important}
+.row .cond:last-child{font-size:36px!important}
+.tab.tabm,.tab.tabm:hover{width:auto;transform:translateY(10px);border-radius:3px 3px 0 0;padding:8px 8px 18px;letter-spacing:.06em}.tab.tabm[aria-current="true"]{transform:translateY(2px)}
+}
+</style>
+</head><body><div id="root"></div>
+<template id="tpl">
+<div class="stage" ref="{{sref}}">
+
+<div class="book" style="transform: {{bookT}}">
+<div aria-hidden="true" style="position: absolute; top: 3px; bottom: -3px; left: 50%; width: 50%; visibility: {{edgeR}}; background: #EFE7D6; box-shadow: 1px 0 0 #DDD3BF, 2px 1px 0 #F3ECDD, 3px 1px 0 #D6CCB7, 4px 2px 0 #EEE6D4, 6px 3px 8px rgba(28,24,22,.25)"></div>
+<div aria-hidden="true" style="position: absolute; top: 3px; bottom: -3px; left: 0; width: 50%; visibility: {{edgeL}}; background: #EFE7D6; box-shadow: -1px 0 0 #DDD3BF, -2px 1px 0 #F3ECDD, -3px 1px 0 #D6CCB7, -4px 2px 0 #EEE6D4, -6px 3px 8px rgba(28,24,22,.25)"></div>
+
+<!-- LEAF 0: cover / music left -->
+<div class="leaf" style="{{L0}}">
+<div class="face">
+<div class="pin" style="background: #1C1816">
+<img class="full" src="img/p-cover.jpg" alt="Kai The MC leaning on a white Benz outside the Flamingo Motel at blue hour" style="object-position: 50% 62%">
+<img src="img/logo-red.png" alt="Kai The MC" style="position: absolute; top: 1.5%; left: 3%; width: 92%; rotate: -3deg">
+<span class="cond" style="position: absolute; top: 2.4%; right: 3.5%; font-size: 13px; color: #F3ECDE; text-align: right; line-height: 1.1">No. 12<br>Dec 2026<br>$2.99</span>
+<a href="https://open.spotify.com/artist/0fOzXGPMkjGTJ04p9e4REG" aria-label="Play C300 on Spotify" style="position: absolute; left: 3%; bottom: 13%; width: 58%; display: block; text-decoration: none">
+<img src="img/t-c300.png" alt="C300" style="width: 100%; display: block">
+<span class="cond" style="display: block; margin: -2% 0 0 5%; color: #FACD14; font-size: 28px; text-shadow: 2px 2px 0 #1C1816">Out now ▶</span>
+</a>
+<div aria-hidden="true" style="position: absolute; left: 3.5%; bottom: 3%; background: #fff; padding: 5px 7px 3px; display: flex; flex-direction: column; align-items: center">
+<div style="width: 78px; height: 34px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 3px, #111 3px 4px, transparent 4px 7px, #111 7px 10px, transparent 10px 11px, #111 11px 12px, transparent 12px 14px)"></div>
+<span style="font-family: Arimo; font-size: 8px">0 74470 12026 3</span>
+</div>
+<span class="cap" style="position: absolute; right: 2%; bottom: 2%; color: #F3ECDE; writing-mode: vertical-rl; rotate: 180deg; font-size: 9px">Photo: Lindsey Hoang</span>
+</div>
+<div style="position: absolute; right: 4%; top: 30%; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right">
+<button type="button" class="cl" onClick="{{j1}}"><span>Every 2026 release</span><i>p. 2</i></button>
+<button type="button" class="cl" onClick="{{j3}}"><span>The photo issue</span><i>p. 5</i></button>
+<button type="button" class="cl" onClick="{{j4}}"><span>Free fold-out poster</span><i>p. 8</i></button>
+<button type="button" class="cl" onClick="{{j7}}"><span>Sign up</span><i>back cover</i></button>
+</div>
+</div>
+<div class="face b">
+<div class="pin pad" style="padding: 30px 32px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; border-bottom: 3px solid #1C1816; padding-bottom: 4px"><span class="cond" style="font-size: 22px">Music</span><span class="cap" style="align-self: end">2026</span></div>
+<div class="mgrid" style="display: grid; grid-template-columns: 52% 1fr; gap: 26px; margin-top: 26px; align-items: center">
+<div style="position: relative; aspect-ratio: 1 / 1">
+<div class="disc" aria-hidden="true" style="position: absolute; top: 3%; left: 3%; width: 94%; height: 94%; transform: translateX({{discX}})">
+<div class="spin" style="width: 100%; height: 100%; border-radius: 50%; background: repeating-radial-gradient(circle, #151210 0 2px, #26211d 2px 4px); display: flex; align-items: center; justify-content: center"><div style="width: 33%; height: 33%; border-radius: 50%; background: #D2281F"></div></div>
+</div>
+<img class="fuzz" src="{{cur.cover}}" alt="{{cur.title}} cover art" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; box-shadow: 4px 6px 10px rgba(28,24,22,.3)">
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-left: 24px">
+<span class="cap">{{cur.kind}} · {{cur.date}}</span>
+<h2 class="cond mt" style="margin: 0; font-weight: 400; font-size: 52px; line-height: .9; rotate: -1.5deg">{{cur.title}}</h2>
+<span class="cap" style="border-top: 1px solid #1C1816; padding-top: 6px">Listen: <a class="lk" href="https://open.spotify.com/artist/0fOzXGPMkjGTJ04p9e4REG">Spotify</a> / <a class="lk" href="{{cur.apple}}">Apple Music</a></span>
+</div>
+</div>
+<div style="margin-top: auto">
+<div style="display: flex; align-items: flex-end; justify-content: center; padding-top: 34px; border-bottom: 8px solid #7A4E2A">
+<sc-for list="{{records}}" as="r" hint-placeholder-count="9">
+<button type="button" class="sleeve" onClick="{{r.pick}}" aria-label="{{r.title}}" aria-pressed="{{r.on}}" style="flex: 0 0 auto; width: 82px; height: 82px; padding: 0; margin: 0 -12px; border: 0; background: #1C1816; transform: {{r.tf}}; z-index: {{r.z}}; position: relative; box-shadow: 2px 3px 6px rgba(28,24,22,.35)"><img class="fuzz" src="{{r.cover}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+</sc-for>
+</div>
+<span class="cap" style="display: block; margin-top: 6px">The crate: every 2026 release</span>
+</div>
+<span class="fol" style="left: 14px; color: #1C1816; text-shadow: none">2</span>
+</div>
+</div>
+</div>
+
+<!-- LEAF 1: music right / contents -->
+<div class="leaf" style="{{L1}}">
+<div class="face">
+<div class="pin pad" style="padding: 30px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; border-bottom: 3px solid #1C1816; padding-bottom: 4px"><span class="cond" style="font-size: 22px">Watch</span><a class="lk" href="https://www.youtube.com/channel/UC87ffyGddGbbf4Sr1uo1iKA" style="align-self: end">More on YouTube ▶</a></div>
+<a href="{{v.url}}" aria-label="Watch {{v.title}} on YouTube" style="display: block; position: relative; aspect-ratio: 16 / 9; background: #1C1816">
+<img class="fuzz full" src="{{v.img}}" alt="">
+<span aria-hidden="true" style="position: absolute; left: 12px; bottom: 12px; width: 0; height: 0; border-left: 22px solid #D2281F; border-top: 13px solid transparent; border-bottom: 13px solid transparent"></span>
+</a>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h2 class="cond" style="margin: 0; font-weight: 400; font-size: 28px">{{v.title}}</h2><a class="lk" href="{{v.url}}">Watch ▶</a></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 6px; background: #1C1816; padding: 6px 6px 4px">
+<sc-for list="{{vids}}" as="t" hint-placeholder-count="10">
+<button type="button" class="th" onClick="{{t.pick}}" aria-pressed="{{t.on}}" aria-label="{{t.title}}"><img class="fuzz" src="{{t.img}}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><span style="display: block; font-family: Arimo; font-size: 8px; color: #E9C46A; text-align: left; padding-top: 2px">{{t.n}}A</span></button>
+</sc-for>
+</div>
+<img src="img/h-otr-12.jpg" alt="Kai at On The Radar, halftone print" style="width: 100%; flex: 1; min-height: 0; object-fit: cover; margin-top: 6px">
+<span class="fol" style="right: 14px; color: #1C1816; text-shadow: none">3</span>
+</div>
+</div>
+<div class="face b">
+<div class="pin pad" style="padding: 34px 36px; box-sizing: border-box; display: flex; flex-direction: column">
+<img src="img/t-contents.png" alt="Contents" style="width: 70%; display: block">
+<span class="cap" style="margin: 6px 0 30px">Issue No. 12 · December 2026</span>
+<button type="button" class="row" onClick="{{j1}}"><span class="cond" style="font-size: 26px; width: 44px">02</span><span class="cond" style="font-size: 46px; line-height: 1">Music</span></button>
+<button type="button" class="row" onClick="{{j3}}"><span class="cond" style="font-size: 26px; width: 44px">06</span><span class="cond" style="font-size: 46px; line-height: 1">Photos</span></button>
+<button type="button" class="row" onClick="{{j4}}"><span class="cond" style="font-size: 26px; width: 44px">08</span><span class="cond" style="font-size: 46px; line-height: 1">Fold-out</span></button>
+<button type="button" class="row" onClick="{{j7}}" style="border-bottom: 2px solid #1C1816"><span class="cond" style="font-size: 26px; width: 44px">14</span><span class="cond" style="font-size: 46px; line-height: 1">Sign up</span></button>
+<span class="cap" style="margin-top: auto">All photos: Lindsey Hoang</span>
+<span class="fol" style="left: 14px; color: #1C1816; text-shadow: none">4</span>
+</div>
+</div>
+</div>
+
+<!-- LEAF 2: photo / photo -->
+<div class="leaf" style="{{L2}}">
+<div class="face"><div class="pin"><img class="full" src="img/p-whitewall-11.jpg" alt="Kai pointing over his shoulder at the white wall"><span class="fol" style="right: 14px">5</span></div></div>
+<div class="face b"><div class="pin"><img class="full" src="img/p-motel-8.jpg" alt="Kai and the Benz at the Flamingo Motel"><span class="fol" style="left: 14px">6</span></div></div>
+</div>
+
+<!-- LEAF 3: photo / poster left -->
+<div class="leaf" style="{{L3}}">
+<div class="face"><div class="pin"><img class="full" src="img/h-otr-5.jpg" alt="Kai at On The Radar, black and white"><span class="fol" style="right: 14px">7</span></div></div>
+<div class="face b"><div class="pin" style="background: #1C1816 url(img/p-sf-14-wide.jpg) 0% 50% / 300% auto no-repeat"><span class="fol" style="left: 14px">8</span></div></div>
+</div>
+
+<!-- LEAF 4: poster middle + fold-out flap / photo -->
+<div class="leaf" style="{{L4}}">
+<div class="face" style="transform-style: preserve-3d">
+<div class="pin" style="background: #1C1816 url(img/p-sf-14-wide.jpg) 50% 50% / 300% auto no-repeat; backface-visibility: hidden"><span class="cap" style="position: absolute; left: 14px; top: 12px; color: #F3ECDE">Fold-out · San Francisco · Photo: Lindsey Hoang</span></div>
+<div style="position: absolute; top: 0; left: 100%; width: 100%; height: 100%; transform-style: preserve-3d; transform-origin: left center; transition: transform .9s cubic-bezier(.45,.05,.3,1); transform: translateZ(1px) rotateY({{flap}}); visibility: {{flapVis}}">
+<div class="face"><div class="pin" style="background: #1C1816 url(img/p-sf-14-wide.jpg) 100% 50% / 300% auto no-repeat"></div>
+<button type="button" onClick="{{toggleFold}}" class="pt" style="right: -30px; border-radius: 0 3px 3px 0">FOLD UP ◂</button></div>
+<div class="face b">
+<div class="pin"><img class="full" src="img/h-sf-2.jpg" alt="Kai in a car, halftone print"></div>
+<button type="button" onClick="{{toggleFold}}" class="pt dk" style="right: -30px; border-radius: 0 3px 3px 0">PULL OUT ▸</button>
+<button type="button" onClick="{{toggleFold}}" class="pt mo" style="right: 0; border-radius: 3px 0 0 3px">PULL OUT ▸</button>
+</div>
+</div>
+</div>
+<div class="face b"><div class="pin"><img class="full" src="img/p-sf-5.jpg" alt="Kai under red neon in San Francisco"><span class="fol" style="left: 14px">10</span></div></div>
+</div>
+
+<!-- LEAF 5: photo / photo -->
+<div class="leaf" style="{{L5}}">
+<div class="face"><div class="pin"><img class="full" src="img/h-red-sf-12.jpg" alt="Kai outside House of Shields, printed in red"><span class="fol" style="right: 14px">11</span></div></div>
+<div class="face b"><div class="pin"><img class="full" src="img/p-whitewall-9.jpg" alt="Kai seated on a stool at the white wall"><span class="fol" style="left: 14px">12</span></div></div>
+</div>
+
+<!-- LEAF 6: photo / back cover with tear-out signup -->
+<div class="leaf" style="{{L6}}">
+<div class="face"><div class="pin"><img class="full" src="img/p-otr-8.jpg" alt="Kai posing at the On The Radar wall"><span class="fol" style="right: 14px">13</span></div></div>
+<div class="face b">
+<div class="pin" style="background: #1C1816">
+<img class="full" src="img/p-motel-17.jpg" alt="Kai at the Flamingo Motel at night">
+<img src="img/logo-red-tight.png" alt="Kai The MC" style="position: absolute; left: 5%; top: 4%; width: 32%">
+<div aria-hidden="true" style="position: absolute; left: 3.5%; bottom: 3%; background: #fff; padding: 5px 7px 3px; display: flex; flex-direction: column; align-items: center">
+<div style="width: 78px; height: 34px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 3px, #111 3px 4px, transparent 4px 7px, #111 7px 10px, transparent 10px 11px, #111 11px 12px, transparent 12px 14px)"></div>
+<span style="font-family: Arimo; font-size: 8px">0 74470 12026 3</span>
+</div>
+<a href="mailto:Kaithemc.info@gmail.com" class="cap" style="position: absolute; right: 4%; bottom: 3.4%; color: #F3ECDE; text-decoration: none">Bookings: Kaithemc.info@gmail.com</a>
+</div>
+<div class="card" style="position: absolute; left: 8%; right: 8%; top: 38%; z-index: 5; background: #F7F2E6 url(img/tx-paper.jpg) center/cover; padding: 14px 16px 16px; border-top: 3px dashed #1C1816; box-shadow: {{card.sh}}; transform: {{card.tf}}; max-height: {{card.mh}}; overflow: hidden; box-sizing: border-box">
+<button type="button" onClick="{{tear}}" style="display: flex; width: 100%; justify-content: space-between; align-items: baseline; background: none; border: 0; padding: 0; cursor: pointer; color: #1C1816">
+<span class="cond" style="font-size: 38px; color: #D2281F; line-height: 1">Sign up</span>
+<span class="cap">{{card.hint}}</span>
+</button>
+<div style="position: relative; min-height: 96px; margin-top: 12px">
+<span class="cap" aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; border: 1px dashed rgba(28,24,22,.35)">{{rbMsg}}</span>
+<div data-rb-signup data-artist="kai-the-mc" ref="{{wref}}" style="position: relative; z-index: 1; background: #F7F2E6; min-height: 96px; visibility: hidden"></div>
+</div>
+</div>
+<span class="fol" style="left: 14px; bottom: auto; top: 10px; opacity: 0">14</span>
+</div>
+</div>
+
+<!-- page-turn corners -->
+<button type="button" class="crn" onClick="{{next}}" aria-label="Turn page" style="right: {{cNR}}; visibility: {{cNext}}; background: linear-gradient(315deg, transparent 50%, #E8DCC2 50%, #F6EEDC 70%)"></button>
+<button type="button" class="crn" onClick="{{prev}}" aria-label="Turn back" style="left: {{cPL}}; visibility: {{cPrev}}; background: linear-gradient(45deg, transparent 50%, #E8DCC2 50%, #F6EEDC 70%)"></button>
+
+<!-- index tabs -->
+<nav class="dk" aria-label="Sections" style="position: absolute; top: 8%; left: {{tabX}}; width: 96px; display: flex; flex-direction: column; gap: 10px; z-index: 0; opacity: {{tabO}}; pointer-events: {{tabPE}}; transition: opacity .3s, left .7s cubic-bezier(.45,.05,.3,1)">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" class="tab" onClick="{{t.go}}" aria-current="{{t.on}}" style="background: {{t.bg}}">{{t.label}}</button>
+</sc-for>
+</nav>
+</div>
+
+<nav class="mo" aria-label="Sections" style="position: fixed; left: 0; right: 0; bottom: 0; justify-content: center; align-items: flex-end; gap: 5px; z-index: 210; opacity: {{tabO}}; pointer-events: {{tabPE}}">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" class="tab tabm" onClick="{{t.go}}" aria-current="{{t.on}}" style="background: {{t.bg}}">{{t.label}}</button>
+</sc-for>
+</nav>
+<sc-if value="{{poster}}" hint-placeholder-val="false">
+<div class="mo" role="dialog" aria-label="Fold-out poster" style="position: fixed; inset: 0; z-index: 220; background: #1C1816; flex-direction: column">
+<div style="flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden"><img src="img/p-sf-14-wide.jpg" alt="Fold-out poster: Kai in a red puffer in San Francisco" style="height: 100%; width: auto; display: block"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px 22px; color: #F3ECDE"><span class="cap">Fold-out · Photo: Lindsey Hoang · scroll →</span><button type="button" onClick="{{toggleFold}}" class="pt" style="position: static; writing-mode: horizontal-tb; width: auto; padding: 10px 14px">FOLD UP ◂</button></div>
+</div>
+</sc-if>
+<div class="dust" aria-hidden="true"></div>
+</div>
+</template>
+<script>
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(p){Object.assign(this.state,typeof p==='function'?p(this.state):p);schedule()}forceUpdate(){schedule()}}
+</script>
+<script>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { s: 0, p: 0, m: false, poster: false, mv: null, riff: false, i: 0, out: true, v: 0, fold: false, torn: false };
+this.st = null; this.sref = (el) => { this.st = el; };
+this.w = null; this.wref = (el) => { this.w = el; };
+}
+componentDidMount() {
+this.mq = window.matchMedia('(max-width: 760px)');
+this.onMq = () => { const m = this.mq.matches; if (m !== this.state.m) this.setState({ m, fold: false, poster: false, p: this.pageFor(this.state.s) }); };
+this.onMq(); this.mq.addEventListener('change', this.onMq);
+if (this.st) {
+this.ts = (e) => { const t = e.touches[0]; this.sx = t.clientX; this.sy = t.clientY; };
+this.te = (e) => { if (!this.state.m || this.state.poster || this.sx == null) return; const t = e.changedTouches[0]; const dx = t.clientX - this.sx, dy = t.clientY - this.sy; this.sx = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) this.goP(this.state.p + (dx < 0 ? 1 : -1)); };
+this.st.addEventListener('touchstart', this.ts, { passive: true }); this.st.addEventListener('touchend', this.te, { passive: true });
+}
+const src = 'https://rollout-builder.pages.dev/embed/v1.js';
+const show = () => { if (this.w && this.w.childElementCount) this.w.style.visibility = 'visible'; };
+this.obs = new MutationObserver(show);
+if (this.w) this.obs.observe(this.w, { childList: true, subtree: true });
+this.t3 = setTimeout(() => { if (!(this.w && this.w.childElementCount)) this.setState({ rbFail: true }); }, 7000);
+if (!document.querySelector('script[src="' + src + '"]')) { const s = document.createElement('script'); s.src = src; s.async = true; document.head.appendChild(s); }
+}
+pageFor(t) { return t === 0 ? 0 : (t === 7 ? 13 : 2 * t - 1); }
+goP(q) { const { p, s, mv } = this.state; if (mv) return; q = Math.max(0, Math.min(13, q)); if (q === p) return; const t = Math.ceil(q / 2); if (t === s) this.setState({ p: q }); else this.go(t, q); }
+jump(t) { if (this.state.m) this.goP(this.pageFor(t)); else this.go(t); }
+componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.onMq); if (this.st) { this.st.removeEventListener('touchstart', this.ts); this.st.removeEventListener('touchend', this.te); } if (this.obs) this.obs.disconnect(); clearTimeout(this.t1); clearTimeout(this.t3); clearTimeout(this.t2); }
+go(t, q) {
+const { s, mv, fold } = this.state;
+if (mv) return;
+t = Math.max(0, Math.min(7, t));
+if (t === s) return;
+const n = Math.abs(t - s), riff = n > 1;
+const dur = riff ? 360 : 820, step = riff ? 75 : 0;
+const start = () => { this.setState({ s: t, p: q != null ? q : this.pageFor(t), mv: { from: s, to: t }, riff, torn: false }); this.t1 = setTimeout(() => this.setState({ mv: null, riff: false }), dur + step * (n - 1) + 60); };
+if (fold) { this.setState({ fold: false }); this.t2 = setTimeout(start, 650); } else start();
+}
+renderVals() {
+const { s, p, m, poster, mv, riff, fold, torn } = this.state;
+const LN = 7;
+const fwd = mv ? mv.to > mv.from : true;
+const lo = mv ? Math.min(mv.from, mv.to) : 0, hi = mv ? Math.max(mv.from, mv.to) : 0;
+const leafStyle = (j) => {
+const flipped = j < s;
+const moving = mv && j >= lo && j < hi;
+const z = moving ? 100 + (fwd ? j : LN - j) : (flipped ? j + 1 : LN - j);
+const order = moving ? (fwd ? j - mv.from : mv.from - 1 - j) : 0;
+const dur = riff ? '.36s' : '.82s';
+return 'transform: rotateY(' + (flipped ? -180 : 0) + 'deg); z-index: ' + z + '; --d: ' + dur + '; --dl: ' + (riff ? order * 75 : 0) + 'ms';
+};
+const L = {}; for (let j = 0; j < LN; j++) L['L' + j] = leafStyle(j);
+const bookT = m ? (p % 2 === 0 ? 'translateX(-25%)' : 'translateX(25%)') : fold ? 'translateX(-16.5%) scale(.66)' : (s === 0 ? 'translateX(-25%)' : (s === 7 ? 'translateX(25%)' : 'none'));
+const sec = s === 0 ? 0 : s === 1 ? 1 : s === 2 ? 2 : s === 7 ? 7 : 3;
+const tabs = [['Cover', 0, '#E9E2D2'], ['Music', 1, '#FACD14'], ['Contents', 2, '#7FC7BE'], ['Photos', 3, '#F29A62'], ['Sign up', 7, '#F07A6E']]
+.map(([label, t, bg]) => ({ label, bg, on: sec === t ? 'true' : 'false', go: () => this.jump(t) }));
+const am = 'https://music.apple.com/us/artist/kai-the-mc/1561690220';
+const list = [
+{ title: 'C300', kind: 'Single', date: 'Dec 2026', cover: 'img/covers-c300.jpg', apple: am },
+{ title: 'TOXICA', kind: 'Single', date: 'Sep 2026', cover: 'img/covers-toxica.jpg', apple: 'https://music.apple.com/us/album/toxica-single/6811222331' },
+{ title: 'Leave With You (Live)', kind: 'On The Radar', date: 'Sep 2026', cover: 'img/covers-leave-with-you-otr.jpg', apple: am },
+{ title: 'Leave With You', kind: 'Single', date: 'Aug 2026', cover: 'img/covers-leave-with-you.jpg', apple: am },
+{ title: 'Groovy Avenue', kind: 'EP', date: 'Jul 2026', cover: 'img/covers-groovy-avenue.jpg', apple: 'https://music.apple.com/us/album/groovy-avenue-ep/6786405348' },
+{ title: '4PLAY', kind: 'Single', date: 'May 2026', cover: 'img/covers-4play.jpg', apple: 'https://music.apple.com/us/album/4play-single/6770162644' },
+{ title: 'In The Mean Time', kind: 'Single', date: 'Feb 2026', cover: 'img/covers-in-the-mean-time.jpg', apple: am },
+{ title: 'Manifest Music', kind: 'Single', date: 'Feb 2026', cover: 'img/covers-manifest-music.jpg', apple: am },
+{ title: 'Excursions', kind: 'Album', date: 'Feb 2026', cover: 'img/covers-excursions.jpg', apple: 'https://music.apple.com/us/album/excursions/1880353437' }
+];
+const vl = [
+['LZI7Sn_LMt0', 'Leave With You (Live)', 'img/video-yt-LZI7Sn_LMt0.jpg'],
+['UM2dGW9Yss4', 'Step (feat. Stunnaman02)', 'img/video-yt-UM2dGW9Yss4.jpg'],
+['ZuAMMMJqOYw', 'Groovy Avenue (feat. Omari Dior)', 'img/video-yt-ZuAMMMJqOYw.jpg'],
+['tPd3ISz-Crs', 'Thug Therapy', 'img/video-yt-tPd3ISz-Crs.jpg'],
+['jueXbtHFGho', 'Like That (OTR Freestyle)', 'img/video-yt-jueXbtHFGho.jpg'],
+['-R8q8t1ZcLo', '4PLAY', 'img/video-yt--R8q8t1ZcLo.jpg'],
+['0VP0WOzile4', 'Manifest Music', 'img/video-yt-0VP0WOzile4.jpg'],
+['I2p70ICD9ow', 'Not Today', 'img/video-yt-I2p70ICD9ow.jpg'],
+['BbR0MCjCgVw', 'I Love Hip Hop', 'img/video-yt-BbR0MCjCgVw.jpg'],
+['kalrjj9T2ac', 'Hood Tales (feat. J.Melo)', 'img/video-yt-kalrjj9T2ac.jpg']
+].map(([id, title, blob], k) => ({ title, n: k + 1, img: blob, url: 'https://www.youtube.com/watch?v=' + id }));
+const i = this.state.i, n = list.length;
+const pick = (k) => { this.setState({ i: k, out: false }); setTimeout(() => this.setState({ out: true }), 60); };
+const records = list.map((r, k) => { const on = k === i; return { ...r, on: on ? 'true' : 'false', z: on ? 10 : n - Math.abs(k - i), tf: on ? 'translateY(-26px) scale(1.06)' : 'rotate(' + (k - i) * 2.5 + 'deg)', pick: () => pick(k) }; });
+const vids = vl.map((t, k) => ({ ...t, on: k === this.state.v ? 'true' : 'false', pick: () => this.setState({ v: k }) }));
+const card = torn
+? { tf: m ? 'translateZ(40px) translateY(-24%) rotate(-2deg)' : 'translateZ(60px) translateY(-18%) rotate(-4deg) scale(1.12)', sh: '10px 18px 26px rgba(28,24,22,.5)', mh: '420px', hint: 'Torn out' }
+: { tf: 'none', sh: '3px 5px 0 rgba(28,24,22,.35)', mh: '64px', hint: 'Tear here ✂' };
+const edgeR = (s < 7 && !fold) ? 'visible' : 'hidden', edgeL = (s > 0 && !fold) ? 'visible' : 'hidden';
+const label = s === 0 ? 'Cover' : (s === 7 ? 'Back cover' : 'Pages ' + (2 * s) + '–' + (2 * s + 1));
+return {
+...L, edgeR, edgeL, bookT, tabs, records, cur: list[i], discX: this.state.out ? '30%' : '0%', vids, v: vl[this.state.v], card, label, wref: this.wref,
+flap: fold ? '0deg' : '-180deg', flapVis: (s === 4 || (mv && (mv.from === 4 || mv.to === 4))) ? 'visible' : 'hidden', foldLabel: 'Unfold →',
+toggleFold: () => { if (m) { this.setState({ poster: !poster }); return; } if (!this.state.mv && this.state.s === 4) this.setState({ fold: !fold }); },
+poster: m && poster, rbMsg: this.state.rbFail ? 'Sign-ups open soon. Bookings: Kaithemc.info@gmail.com' : 'Loading signup…', sref: this.sref, cNR: m && p % 2 === 1 ? '50%' : '0', cPL: m && p % 2 === 0 ? '50%' : '0',
+tear: () => this.setState({ torn: !torn }),
+tabX: s === 7 ? '50%' : '100%', tabO: fold ? '0' : '1', tabPE: fold ? 'none' : 'auto',
+cNext: (m ? p < 13 : s < 7 && !fold) ? 'visible' : 'hidden', cPrev: (m ? p > 0 : s > 0 && !fold) ? 'visible' : 'hidden',
+next: () => (m ? this.goP(p + 1) : this.go(s + 1)), prev: () => (m ? this.goP(p - 1) : this.go(s - 1)),
+j1: () => this.jump(1), j3: () => this.jump(3), j4: () => this.jump(4), j7: () => this.jump(7)
+};
+}
+}
+</script>
+<script>
+const look=(sc,p)=>{p=p.trim();if(p==='true')return true;if(p==='false')return false;let v=sc;for(const k of p.split('.')){if(v==null)return undefined;v=v[k]}return v};
+const whole=/^\s*\{\{([^}]+)\}\}\s*$/;
+const interp=(str,sc)=>str.replace(/\{\{([^}]+)\}\}/g,(m,p)=>{const v=look(sc,p);return v==null?'':String(v)});
+function build(node,sc,out){
+ for(const ch of node.childNodes){
+  if(ch.nodeType===3){out.push(document.createTextNode(interp(ch.nodeValue,sc)));continue}
+  if(ch.nodeType!==1)continue;
+  const tag=ch.tagName.toLowerCase();
+  if(tag==='sc-for'){const m=ch.getAttribute('list').match(whole);const list=look(sc,m[1])||[];const as=ch.getAttribute('as');list.forEach((it,i)=>build(ch,Object.assign(Object.create(sc),{[as]:it,$index:i}),out));continue}
+  if(tag==='sc-if'){const m=ch.getAttribute('value').match(whole);if(look(sc,m[1]))build(ch,sc,out);continue}
+  const el=document.createElement(tag);el._h={};
+  for(const a of ch.attributes){const m=a.value.match(whole);
+   if(m&&/^on/i.test(a.name)){el._h[a.name.slice(2).toLowerCase()]=look(sc,m[1]);continue}
+   if(m&&a.name==='ref'){el._ref=look(sc,m[1]);continue}
+   el.setAttribute(a.name,interp(a.value,sc))}
+  const kids=[];build(ch,sc,kids);kids.forEach(k=>el.appendChild(k));out.push(el)}
+}
+function morph(a,b){
+ if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);bind(b);return}
+ if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+ a._h=b._h;if(b._ref&&!a._refd){b._ref(a);a._refd=1}
+ if(a.hasAttribute('data-rb-signup'))return;
+ for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+ for(const at of b.attributes)if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+ const ak=[...a.childNodes],bk=[...b.childNodes];
+ for(let i=0;i<bk.length;i++){if(i<ak.length)morph(ak[i],bk[i]);else{a.appendChild(bk[i]);bind(bk[i])}}
+ for(let i=bk.length;i<ak.length;i++)ak[i].remove();
+}
+function bind(n){if(n.nodeType!==1)return;if(n._ref&&!n._refd){n._ref(n);n._refd=1}n.querySelectorAll('*').forEach(e=>{if(e._ref&&!e._refd){e._ref(e);e._refd=1}})}
+document.addEventListener('click',e=>{let t=e.target;while(t&&t!==document){if(t._h&&t._h.click){t._h.click(e);break}t=t.parentNode}});
+const comp=new Component({});const root=document.getElementById('root');const tpl=document.getElementById('tpl').content;
+let pend=false;function schedule(){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;render()})}
+function render(){const out=[];build(tpl,comp.renderVals(),out);const box=document.createElement('div');box.id='root';out.forEach(o=>box.appendChild(o));morph(root,box)}
+render();comp.componentDidMount&&comp.componentDidMount();window.comp=comp;
+</script></body></html>
